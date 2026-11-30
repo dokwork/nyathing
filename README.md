@@ -15,8 +15,9 @@ task is done.
 
 ## Contents
 
-- [↓ Install from archive](#-install-from-archive)
-- [⚒︎ Build from source](#-build-from-source)
+- [🍺 Install with Homebrew](#-install-with-homebrew)
+- [📦 Install from Release](#-install-from-release)
+- [🛠️ Build from source](#%EF%B8%8F-build-from-source)
 - [▤ Nyathing server](#-nyathing-server)
   - [Launch at login](#launch-at-login)
 - [⌘ Nyathing client](#-nyathing-client)
@@ -24,17 +25,54 @@ task is done.
   - [Describe a client](#describe-a-client)
 - [>_ Nyathing CLI](#-nyathing-cli)
 - [❯ Shell completion](#-shell-completion)
-- [⚙︎ Configuration](#-configuration)
+- [⚙️ Configuration](#%EF%B8%8F-configuration)
 - [▦ Animation file format](#-animation-file-format)
 - [⇄ Server communication protocol](#-server-communication-protocol)
-- [✦ Examples](#-examples)
+- [✨ Examples](#-examples)
   - [Minimal Python client example](#-minimal-python-client-example)
   - [Coding-agent integrations](#-coding-agent-integrations)
     - [Codex](#-codex)
     - [Claude Code](#-claude-code)
-- [⚡︎ Troubleshooting](#-troubleshooting)
+- [⚡️ Troubleshooting](#%EF%B8%8F-troubleshooting)
 
-## ↓ Install from archive
+## 🍺 Install with Homebrew
+
+Install Nyathing from the [dokwork Homebrew tap](https://github.com/dokwork/homebrew-tap):
+
+```sh
+brew install dokwork/tap/nyathing
+```
+
+This installs the `nyathing` command. The formula supports Apple Silicon
+(arm64) and macOS Monterey or later.
+
+To update or uninstall Nyathing, run:
+
+```sh
+brew update
+brew upgrade nyathing
+brew uninstall nyathing
+```
+
+**👮🏻‍♂️ Note**
+
+Nyathing is **unsigned** and not notarized, so macOS may block it because it
+was downloaded from the internet. If macOS blocks Nyathing, try running it once
+from Terminal, then allow it in **System Settings → Privacy & Security**:
+
+1. Open **System Settings** and select **Privacy & Security**.
+2. Scroll to the **Security** section.
+3. Click **Open Anyway** next to the message about Nyathing being blocked,
+   then confirm when prompted. This option may only appear for app launches.
+
+The **Open Anyway** option may appear after you try to open the app; it may
+not be available for a CLI binary. You may need to enter your password or
+confirm with Touch ID.
+
+Alternatively, build and run Nyathing locally using the instructions in
+[Build from source](#%EF%B8%8F-build-from-source); locally built binaries are not quarantined.
+
+## 📦 Install from Release
 
 Download `nyathing-macos-arm64.tar.gz` from the latest GitHub Release, then
 extract and install it:
@@ -53,25 +91,10 @@ To uninstall, run `PREFIX="$HOME/.local" ./uninstall.sh` from the extracted
 archive. User configuration and animations are kept in `~/.config/nyathing` (or
 `$XDG_CONFIG_HOME/nyathing`).
 
-**👮🏻‍♂️ Note**
+The release is unsigned and not notarized; see [👮🏻‍♂️
+Note](#-install-with-homebrew) above for details.
 
-Nyathing is **unsigned** and not notarized, so macOS may block it because it
-was downloaded from the internet. If macOS blocks Nyathing, try running it once
-from Terminal, then allow it in **System Settings → Privacy & Security**:
-
-1. Open **System Settings** and select **Privacy & Security**.
-2. Scroll to the **Security** section.
-3. Click **Open Anyway** next to the message about Nyathing being blocked,
-   then confirm when prompted. This option may only appear for app launches.
-
-The **Open Anyway** option may appear after you try to open the app; it may
-not be available for a CLI binary. You may need to enter your password or
-confirm with Touch ID.
-
-Alternatively, build and run Nyathing locally using the instructions in
-[Build from source](#build-from-source); locally built binaries are not quarantined.
-
-## ⚒︎ Build from source
+## 🛠️ Build from source
 
 Requires macOS 12+ and Swift 5.9 or later. From the repository root, install
 the CLI in `/usr/local/bin` with:
@@ -162,7 +185,7 @@ nyathing client keepalive ACTIVITY_ID
 nyathing client stop ACTIVITY_ID
 ```
 
-Abandoned activities expire according to `max_wait_time` (see [Configuration](#-configuration)).
+Abandoned activities expire according to `max_wait_time` (see [Configuration](#%EF%B8%8F-configuration)).
 The command `start` also accepts `--keepalive-interval SECONDS` to override the
 default for that activity.
 
@@ -262,7 +285,7 @@ The completion script offers Nyathing commands and options, including server
 subcommands. It fetches available animations with `nyathing list` when
 completing an animation argument, so the suggestions reflect installed files.
 
-## ⚙︎ Configuration
+## ⚙️ Configuration
 
 On first launch, Nyathing creates its configuration directory and adds these
 built-in animations:
@@ -454,7 +477,7 @@ ID returns `activity_id_in_use`. Requests do not extend the reservation. Once it
 expires, `keepalive` and `stop` return `unknown_activity` until a successful
 `start` reuses the ID.
 
-## ✦ Examples
+## ✨ Examples
 
 ### 🐍 Minimal Python client example
 
@@ -620,9 +643,9 @@ an equivalent of Codex's per-model-request event.
 
 Keepalives are sent at hook boundaries, not on a timer. Configure
 `max_wait_time` high enough for the longest gap between hooks. See
-[Configuration](#-configuration) for the server-side limit.
+[Configuration](#%EF%B8%8F-configuration) for the server-side limit.
 
-## ⚡︎ Troubleshooting
+## ⚡️ Troubleshooting
 
 Startup and runtime diagnostics are written to
 `$XDG_STATE_HOME/nyathing/nyathing.log`, or
